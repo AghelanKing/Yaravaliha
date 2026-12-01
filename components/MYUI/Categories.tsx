@@ -1,73 +1,100 @@
-import { FiLayers } from "react-icons/fi";
-import { TextAnimate } from "../ui/text-animate";
-import { TextGenerateEffect } from "../ui/text-generate-effect";
 import Image from "next/image";
 import Link from "next/link";
-import { FaChevronLeft } from "react-icons/fa";
+import { ArrowUpLeft, Layers3 } from "lucide-react";
 import { BlurFade } from "../ui/blur-fade";
 
-type Categories = {
+type Category = {
   label: string;
   image: string;
   href: string;
 };
 
-export const categories = [
-  { label: "محصولات پایه اول", image: "/images/categories/1.webp", href: "/" },
-  { label: "محصولات پایه دوم", image: "/images/categories/2.webp", href: "/" },
-  { label: "محصولات پایه سوم", image: "/images/categories/3.webp", href: "/" },
+export const categories: Category[] = [
+  {
+    label: "محصولات پایه اول",
+    image: "/images/categories/1.webp",
+    href: "/products?category=%D9%BE%D8%A7%DB%8C%D9%87%20%D8%A7%D9%88%D9%84",
+  },
+  {
+    label: "محصولات پایه دوم",
+    image: "/images/categories/2.webp",
+    href: "/products?category=%D9%BE%D8%A7%DB%8C%D9%87%20%D8%AF%D9%88%D9%85",
+  },
+  {
+    label: "محصولات پایه سوم",
+    image: "/images/categories/3.webp",
+    href: "/products?category=%D9%BE%D8%A7%DB%8C%D9%87%20%D8%B3%D9%88%D9%85",
+  },
   {
     label: "محصولات پایه چهارم",
     image: "/images/categories/4.webp",
-    href: "/",
+    href: "/products?category=%D9%BE%D8%A7%DB%8C%D9%87%20%DA%86%D9%87%D8%A7%D8%B1%D9%85",
   },
 ];
 
 function Categories() {
   return (
-    <div className="p-7">
-      <div className="flex items-center relative">
-        <FiLayers className="bg-sidebar-accent text-primary text-5xl p-2 rounded-xl absolute rotate-15 shadow-sm shadow-primary" />
-        <div className="mr-10">
-          <TextGenerateEffect
-            classNameWord="text-xl md:text-4xl!"
-            words={"دسته بندی محصولات"}
-          />
-          <TextAnimate startOnView once className="text-sm mt-2 text-gray-400">
+    <section dir="rtl" className="py-18 sm:py-22">
+      <div className="mx-auto max-w-[93%] px-5 sm:px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 text-sm font-bold text-primary">
+            <Layers3 className="size-5" />
+            یادگیری برای هر پایه
+          </span>
+          <h2 className="mt-3 text-3xl font-extrabold text-foreground sm:text-4xl">
+            دسته‌بندی محصولات
+          </h2>
+          <p className="mt-3 text-muted-foreground">
             محصولات آموزشی مناسب هر پایه تحصیلی
-          </TextAnimate>
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((category, index) => (
+            <CategoryCard
+              key={category.label}
+              category={category}
+              index={index}
+            />
+          ))}
         </div>
       </div>
-
-      <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4">
-        {categories.map((data) => (
-          <CategotiesCard key={data.label} data={data} />
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }
 
-function CategotiesCard({ data }: { data: Categories }) {
+function CategoryCard({
+  category,
+  index,
+}: {
+  category: Category;
+  index: number;
+}) {
   return (
-    <BlurFade
-      inView
-      delay={0.15}
-      className="relative rounded-2xl overflow-hidden border border-foreground hover:-translate-y-1 categoties-card"
-    >
-      <Link href={data.href}>
-        <Image
-          src={data.image}
-          alt={`عکس ${data.label}`}
-          width={180}
-          height={150}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute bottom-0 right-0 left-0 h-[40%] bg-linear-to-t from-primary via-primary/80 to-transparent p-7 flex justify-between items-center">
-          <h2 className="text-secondary font-bold text-2xl mt-5">
-            {data.label}
-          </h2>
-          <FaChevronLeft className="text-secondary text-xl mt-5 chevron" />
+    <BlurFade inView delay={index * 0.08} className="group relative h-full">
+      <Link
+        href={category.href}
+        aria-label={category.label}
+        className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition duration-300 hover:-translate-y-1.5 hover:border-primary/25 hover:shadow-soft-lg"
+      >
+        <div className="relative aspect-4/3 overflow-hidden bg-muted">
+          <Image
+            src={category.image}
+            alt={`عکس ${category.label}`}
+            width={500}
+            height={375}
+            className="size-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-primary/25 via-transparent to-transparent" />
+        </div>
+
+        <div className="flex items-center justify-between gap-3 p-5">
+          <h3 className="text-base font-extrabold text-foreground sm:text-lg">
+            {category.label}
+          </h3>
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+            <ArrowUpLeft className="size-4" />
+          </span>
         </div>
       </Link>
     </BlurFade>

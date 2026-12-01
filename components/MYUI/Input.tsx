@@ -16,8 +16,15 @@ function Input({
   return (
     <input
       className={cn(
+        "w-full min-w-0 resize-y rounded-md border border-border bg-background px-4 py-3",
+        "text-sm font-medium text-foreground outline-none",
+        "placeholder:text-muted-foreground placeholder:font-normal",
+        "transition-all duration-200",
+        "hover:border-primary/50",
+        "focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/10",
+        "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted",
+        "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/10",
         className,
-        "text-foreground py-2 px-3 border border-foreground focus:border-primary rounded-lg font-semibold",
       )}
       id={id}
       name={name}

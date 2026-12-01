@@ -5,6 +5,7 @@ import { Button } from "../ui/button";
 import Input from "./Input";
 import { FaAngleLeft } from "react-icons/fa6";
 import { sendOtp } from "@/app/actions/auth";
+import { useActionToast } from "@/hooks/useActionToast";
 
 const initialState = {
   error: "",
@@ -12,6 +13,10 @@ const initialState = {
 
 function Login() {
   const [state, formAction, isPending] = useActionState(sendOtp, initialState);
+
+  useActionToast(state, isPending, {
+    errorTitle: "ارسال کد تأیید انجام نشد",
+  });
 
   return (
     <div className="mt-6 flex flex-col">
@@ -29,7 +34,7 @@ function Login() {
           type="tel"
           dir="ltr"
           autoComplete="tel"
-          placeholder="مثلا 0000 000 0913"
+          placeholder="مثلا 09123456789"
           disabled={isPending}
           className="h-13 w-full rounded-xl border-gray-200 text-left text-lg tracking-wider placeholder:text-right placeholder:tracking-normal focus-visible:ring-[#008053]"
         />

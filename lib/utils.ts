@@ -6,6 +6,14 @@ export function formatToman(tomanAmount: number | string) {
   );
 }
 
+export function formatPersianDate(date: string | Date) {
+  return new Intl.DateTimeFormat("fa-IR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date(date));
+}
+
 export function paginationGenerator(totalPage: number, currentPage: number) {
   if (totalPage <= 7) {
     return Array.from({ length: totalPage }, (_, i) => i + 1);
@@ -28,6 +36,28 @@ export function paginationGenerator(totalPage: number, currentPage: number) {
     "...",
     totalPage,
   ];
+}
+
+export function getCurrentTime() {
+  return Date.now();
+}
+
+export function getSearchVariants(value: string) {
+  const normalized = value
+    .trim()
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/\u200c/g, " ");
+
+  return [normalized, normalized.replace(/ی/g, "ي").replace(/ک/g, "ك")]
+    .map((item) =>
+      item
+        .replace(/[,"'()\\%_*]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    )
+    .filter(Boolean)
+    .filter((item, index, array) => array.indexOf(item) === index);
 }
 
 export const PRODUCTS_PER_PAGE = 9;

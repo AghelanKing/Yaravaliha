@@ -1,5 +1,6 @@
 import AsideSection from "@/components/MYUI/products/AsideSection";
 import Products from "@/components/MYUI/products/Products";
+import ProductsSelecton from "@/components/MYUI/ProductsSelecton";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Suspense } from "react";
@@ -14,21 +15,23 @@ type PageProps = {
     target?: string;
     available?: string;
     selected?: string;
+    q?: string;
   }>;
 };
 
 export default async function Page({ searchParams }: PageProps) {
   return (
     <div className="mt-30 flex flex-col items-center">
-      <div className="flex relative text-center">
-        <AiOutlineProduct className="bg-sidebar-accent mt-3.5 text-primary text-5xl p-2 rounded-xl absolute right-26 rotate-15 shadow-sm shadow-primary" />
+      <div className="relative flex text-center">
+        <AiOutlineProduct className="absolute right-26 mt-3.5 rotate-15 rounded-xl bg-sidebar-accent p-2 text-5xl text-primary shadow-sm shadow-primary" />
+
         <div className="mr-10">
           <TextGenerateEffect
             classNameWord="text-xl md:text-4xl!"
-            words={"محصولات آموزشی یاراولی‌ها"}
+            words="محصولات آموزشی یاراولی‌ها"
           />
 
-          <div className="mb-5 flex gap-1.5 justify-center mt-2">
+          <div className="mb-5 mt-2 flex justify-center gap-1.5">
             <span className="h-1.5 w-12 rounded-full bg-primary" />
             <span className="h-1.5 w-4 rounded-full bg-[#facc15]" />
             <span className="h-1.5 w-2 rounded-full bg-[#d946ef]" />
@@ -37,7 +40,7 @@ export default async function Page({ searchParams }: PageProps) {
           <TextAnimate
             startOnView
             once
-            className="text-sm text-gray-400 w-150 mx-auto"
+            className="mx-auto w-150 text-sm text-gray-400"
           >
             با مجموعه‌ای از ابزارها و محصولات کمک‌آموزشی یاراولی‌ها، یادگیری رو
             برای بچه‌ها ساده‌تر، جذاب‌تر و لذت‌بخش‌تر کنیم. محصولات ما برای
@@ -47,9 +50,10 @@ export default async function Page({ searchParams }: PageProps) {
         </div>
       </div>
 
-      <div className="flex gap-5 mt-6 w-full p-7 relative">
+      <div className="relative mt-6 flex w-full gap-5 p-7">
         <AsideSection />
-        <Suspense fallback={<p>در حال بارگذاری محصولات...</p>}>
+
+        <Suspense fallback={<ProductsSelecton />}>
           <ProductsWithFilter searchParams={searchParams} />
         </Suspense>
       </div>
@@ -62,10 +66,10 @@ async function ProductsWithFilter({
 }: {
   searchParams: PageProps["searchParams"];
 }) {
-  const { page, category, minPrice, maxPrice, target, available, selected } =
+  const { page, category, minPrice, maxPrice, target, available, selected, q } =
     await searchParams;
-  const currentPage = Number(page) || 1;
 
+  const currentPage = Number(page) || 1;
   const currentCategory = category || "all";
 
   const minPriceNumber = Number(minPrice) || 0;
@@ -74,6 +78,8 @@ async function ProductsWithFilter({
   const currentTarget = target || null;
   const currentAvailable = available || null;
   const currentSelected = selected || null;
+
+  const query = q?.trim() || "";
 
   return (
     <Products
@@ -84,6 +90,7 @@ async function ProductsWithFilter({
       target={currentTarget}
       available={currentAvailable}
       selected={currentSelected}
+      query={query}
     />
   );
 }

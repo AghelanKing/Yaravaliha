@@ -1,3 +1,4 @@
+import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { ProductContentData } from "@/lib/difintions";
 import {
   BookOpen,
@@ -39,17 +40,18 @@ export function ProductContent({ content }: ProductContentProps) {
     content.contact?.name || content.contact?.phone || content.contact?.message;
 
   return (
-    <section className="mt-16 space-y-8 border-t border-border pt-10 w-[58%]">
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 text-primary">
-          <Info className="size-5" />
-          <span className="text-sm font-semibold">معرفی محصول</span>
+    <section className="mt-16 space-y-8 border-t border-border pt-10 w-[93%]">
+      <div className="flex items-center relative">
+        <Info className="bg-sidebar-accent text-primary text-5xl p-2 rounded-lg absolute rotate-15 shadow-sm shadow-primary size-11 mt-5" />
+        <div className="mr-9">
+          <TextGenerateEffect
+            classNameWord="text-xl md:text-3xl!"
+            words={"درباره این محصول"}
+          />
         </div>
-
-        <h2 className="text-2xl font-bold sm:text-3xl">درباره این محصول</h2>
       </div>
       {(content.intro || content.description || content.usage) && (
-        <div className="space-y-5">
+        <div className="md:w-full space-y-5">
           {content.intro && (
             <p className="text-base leading-9 text-foreground">
               {content.intro}
@@ -70,7 +72,7 @@ export function ProductContent({ content }: ProductContentProps) {
           )}
 
           {content.usage && (
-            <div className="rounded-2xl border border-border bg-secondary/50 p-5 sm:p-6">
+            <div className="rounded-2xl border border-border bg-secondary/50 p-5 sm:p-6 md:w-full">
               <h3 className="mb-3 flex items-center gap-2 font-bold">
                 <Lightbulb className="size-5 text-primary" />
                 نحوه استفاده
@@ -86,7 +88,7 @@ export function ProductContent({ content }: ProductContentProps) {
 
       {/* توضیحات ویژه */}
       {content.highlight && (
-        <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-7">
+        <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-7 md:w-full">
           <div className="absolute -left-8 -top-8 size-32 rounded-full bg-primary/10 blur-3xl" />
 
           <div className="relative space-y-3">
@@ -114,7 +116,7 @@ export function ProductContent({ content }: ProductContentProps) {
 
       {/* بخش‌های محتوایی محصول */}
       {content.sections && content.sections.length > 0 && (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 md:w-full">
           {content.sections.map((section, index) => (
             <div
               key={`${section.title}-${index}`}
@@ -143,7 +145,7 @@ export function ProductContent({ content }: ProductContentProps) {
               )}
 
               {section.pages !== undefined && (
-                <div className="space-y-3">
+                <div className="space-y-3 md:w-full">
                   <div className="flex items-center gap-2 text-sm font-semibold text-primary">
                     <FileText className="size-4" />
                     {section.pages} صفحه
@@ -160,7 +162,7 @@ export function ProductContent({ content }: ProductContentProps) {
               {!section.items?.length &&
                 section.pages === undefined &&
                 section.description && (
-                  <p className="text-sm leading-8 text-muted-foreground">
+                  <p className="text-sm leading-8 text-muted-foreground md:w-full">
                     {section.description}
                   </p>
                 )}
@@ -171,7 +173,7 @@ export function ProductContent({ content }: ProductContentProps) {
 
       {/* آمار و مشخصات */}
       {(stats.length > 0 || content.format) && (
-        <div className="rounded-2xl border border-border bg-muted/50 p-5 sm:p-6">
+        <div className="rounded-2xl border border-border bg-muted/50 p-5 sm:p-6 md:w-full">
           <h3 className="mb-5 font-bold">مشخصات تکمیلی</h3>
 
           <div className="flex flex-wrap gap-3">
@@ -219,7 +221,7 @@ export function ProductContent({ content }: ProductContentProps) {
 
       {/* نکته ارسال */}
       {content.shipping_note && (
-        <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5">
+        <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5 md:w-full">
           <Package className="mt-1 size-5 shrink-0 text-primary" />
 
           <div>
@@ -233,7 +235,7 @@ export function ProductContent({ content }: ProductContentProps) {
 
       {/* اطلاعات تماس */}
       {hasContact && (
-        <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+        <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6 md:w-full">
           <div className="mb-4 flex items-center gap-2">
             <Phone className="size-5 text-primary" />
             <h3 className="font-bold">نیاز به اطلاعات بیشتر دارید؟</h3>

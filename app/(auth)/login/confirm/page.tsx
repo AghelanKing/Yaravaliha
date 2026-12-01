@@ -8,7 +8,6 @@ import { FaArrowRight } from "react-icons/fa6";
 export default function Page() {
   return (
     <main className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-5">
-      {/* Background Wave */}
       <svg
         className="pointer-events-none absolute bottom-0 left-0 z-0 w-full"
         xmlns="http://www.w3.org/2000/svg"
@@ -23,7 +22,6 @@ export default function Page() {
         />
       </svg>
 
-      {/* Login Content */}
       <section className="relative z-10 flex w-full max-w-md flex-col items-center mb-30">
         <div className="flex items-center justify-between w-full">
           <div className="flex w-full items-center justify-center gap-3">

@@ -24,6 +24,7 @@ export type Product = {
   cards: CardConfig[];
   price: number;
   href: string;
+  color: string;
 };
 
 export default function ProductSlide({
@@ -34,7 +35,7 @@ export default function ProductSlide({
   active: boolean;
 }) {
   return (
-    <div className="relative mx-auto my-16 w-40 sm:w-72.5">
+    <div className="relative mx-auto my-12 w-56 sm:w-72 lg:w-80">
       {product.cards.map((card, i) => {
         const show = card.show ?? 26;
         const y = card.y ?? -12;

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 function Logo({
   width = 70,
@@ -8,12 +9,14 @@ function Logo({
   height?: number;
 }) {
   return (
-    <Image
-      src="/logo.png"
-      alt="Yaravaliha Logo"
-      width={width}
-      height={height}
-    />
+    <Link href={"/"}>
+      <Image
+        src="/logo.png"
+        alt="Yaravaliha Logo"
+        width={width}
+        height={height}
+      />
+    </Link>
   );
 }
 

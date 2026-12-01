@@ -41,6 +41,12 @@
 
   --color-destructive: var(--destructive);
 
+  /* ===== رنگ‌های برند (از لوگو) ===== */
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-cyan: var(--brand-cyan);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -58,6 +64,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* سایه‌ی نرم سبزرنگ: کلاس shadow-soft و shadow-soft-lg */
+  --shadow-soft: 0 8px 24px -10px oklch(0.4 0.1 155 / 0.22);
+  --shadow-soft-lg: 0 18px 44px -14px oklch(0.4 0.1 155 / 0.3);
 
   --animate-magic-pulse: magic-pulse var(--duration) ease-out infinite;
   --animate-pulse-ripple: pulse-ripple var(--duration)
@@ -85,100 +95,117 @@
         oklch(from var(--pulse-color, var(--bg)) l c h / 0);
     }
   }
-}
+} /* ← این آکولاد تو فایل قبلی جا افتاده بود */
 
 :root {
   color-scheme: light;
 
+  /* پس‌زمینه‌ی کرم گرم، متن سبز-مرکبی عمیق */
   --background: oklch(1 0 0);
-  --foreground: oklch(29.778% 0.04412 158.76);
+  --foreground: oklch(0.27 0.05 160);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.035 158);
+  --card: oklch(1 0.004 95);
+  --card-foreground: oklch(0.27 0.05 160);
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.035 158);
+  --popover: oklch(1 0.004 95);
+  --popover-foreground: oklch(0.27 0.05 160);
 
-  --primary: oklch(0.53 0.12 160);
-  --primary-foreground: oklch(0.99 0.005 155);
+  /* سبز اصلی: کمی تیره‌تر شد تا متن سفید روی دکمه واضح‌تر خونده بشه */
+  --primary: oklch(0.52 0.14 153);
+  --primary-foreground: oklch(0.99 0.01 95);
 
-  --secondary: oklch(0.94 0.035 155);
-  --secondary-foreground: oklch(0.32 0.07 158);
+  /* ثانویه: زرد کره‌ای از لوگو */
+  --secondary: oklch(0.94 0.07 95);
+  --secondary-foreground: oklch(0.36 0.08 100);
 
-  --muted: oklch(0.955 0.016 155);
-  --muted-foreground: oklch(0.49 0.025 158);
+  /* بخش‌های ملایم: نعنایی خیلی روشن */
+  --muted: oklch(0.96 0.025 150);
+  --muted-foreground: oklch(0.48 0.04 160);
 
-  --accent: oklch(0.92 0.055 155);
-  --accent-foreground: oklch(0.28 0.07 158);
+  /* هاور و برجسته: سبز-لیمویی ملایم */
+  --accent: oklch(0.93 0.07 125);
+  --accent-foreground: oklch(0.32 0.08 150);
 
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.58 0.23 27);
 
-  --border: oklch(0.9 0.022 155);
-  --input: oklch(0.9 0.022 155);
-  --ring: oklch(0.53 0.12 160);
+  --border: oklch(0.9 0.035 140);
+  --input: oklch(0.9 0.035 140);
+  --ring: oklch(0.52 0.14 153);
 
-  --chart-1: oklch(0.53 0.12 160);
-  --chart-2: oklch(0.68 0.14 145);
-  --chart-3: oklch(0.58 0.11 190);
-  --chart-4: oklch(0.72 0.13 100);
-  --chart-5: oklch(0.48 0.09 135);
+  /* نمودارها: رنگ‌های لوگو */
+  --chart-1: oklch(0.52 0.14 153);
+  --chart-2: oklch(0.67 0.26 322);
+  --chart-3: oklch(0.82 0.17 92);
+  --chart-4: oklch(0.7 0.19 48);
+  --chart-5: oklch(0.78 0.13 211);
 
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
-  --sidebar: oklch(0.97 0.015 155);
-  --sidebar-foreground: oklch(0.24 0.035 158);
-  --sidebar-primary: oklch(0.53 0.12 160);
-  --sidebar-primary-foreground: oklch(0.99 0.005 155);
-  --sidebar-accent: oklch(0.92 0.055 155);
-  --sidebar-accent-foreground: oklch(0.28 0.07 158);
-  --sidebar-border: oklch(0.9 0.022 155);
-  --sidebar-ring: oklch(0.53 0.12 160);
+  --sidebar: oklch(0.97 0.02 120);
+  --sidebar-foreground: oklch(0.27 0.05 160);
+  --sidebar-primary: oklch(0.52 0.14 153);
+  --sidebar-primary-foreground: oklch(0.99 0.01 95);
+  --sidebar-accent: oklch(0.93 0.07 125);
+  --sidebar-accent-foreground: oklch(0.32 0.08 150);
+  --sidebar-border: oklch(0.9 0.035 140);
+  --sidebar-ring: oklch(0.52 0.14 153);
+
+  /* رنگ‌های برند */
+  --brand-yellow: oklch(0.86 0.17 91);
+  --brand-pink: oklch(0.67 0.26 322);
+  --brand-orange: oklch(0.7 0.19 48);
+  --brand-cyan: oklch(0.8 0.14 211);
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: oklch(0.17 0.022 158);
-  --foreground: oklch(0.95 0.015 155);
+  --background: oklch(0.19 0.03 160);
+  --foreground: oklch(0.96 0.015 95);
 
-  --card: oklch(0.215 0.025 158);
-  --card-foreground: oklch(0.95 0.015 155);
+  --card: oklch(0.235 0.035 160);
+  --card-foreground: oklch(0.96 0.015 95);
 
-  --popover: oklch(0.215 0.025 158);
-  --popover-foreground: oklch(0.95 0.015 155);
+  --popover: oklch(0.235 0.035 160);
+  --popover-foreground: oklch(0.96 0.015 95);
 
-  --primary: oklch(0.72 0.14 158);
-  --primary-foreground: oklch(0.19 0.035 158);
+  --primary: oklch(0.76 0.17 150);
+  --primary-foreground: oklch(0.2 0.04 160);
 
-  --secondary: oklch(0.27 0.03 158);
-  --secondary-foreground: oklch(0.92 0.025 155);
+  --secondary: oklch(0.32 0.05 100);
+  --secondary-foreground: oklch(0.93 0.07 95);
 
-  --muted: oklch(0.25 0.025 158);
-  --muted-foreground: oklch(0.72 0.025 155);
+  --muted: oklch(0.26 0.035 160);
+  --muted-foreground: oklch(0.74 0.04 150);
 
-  --accent: oklch(0.3 0.045 158);
-  --accent-foreground: oklch(0.94 0.025 155);
+  --accent: oklch(0.34 0.06 140);
+  --accent-foreground: oklch(0.95 0.04 120);
 
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: oklch(0.7 0.19 22);
 
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.72 0.14 158);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.76 0.17 150);
 
-  --chart-1: oklch(0.72 0.14 158);
-  --chart-2: oklch(0.78 0.14 145);
-  --chart-3: oklch(0.72 0.12 190);
-  --chart-4: oklch(0.82 0.14 100);
-  --chart-5: oklch(0.64 0.12 135);
+  --chart-1: oklch(0.76 0.17 150);
+  --chart-2: oklch(0.75 0.22 322);
+  --chart-3: oklch(0.86 0.16 92);
+  --chart-4: oklch(0.76 0.17 48);
+  --chart-5: oklch(0.82 0.12 211);
 
-  --sidebar: oklch(0.19 0.025 158);
-  --sidebar-foreground: oklch(0.95 0.015 155);
-  --sidebar-primary: oklch(0.72 0.14 158);
-  --sidebar-primary-foreground: oklch(0.19 0.035 158);
-  --sidebar-accent: oklch(0.3 0.045 158);
-  --sidebar-accent-foreground: oklch(0.94 0.025 155);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.72 0.14 158);
+  --sidebar: oklch(0.21 0.032 160);
+  --sidebar-foreground: oklch(0.96 0.015 95);
+  --sidebar-primary: oklch(0.76 0.17 150);
+  --sidebar-primary-foreground: oklch(0.2 0.04 160);
+  --sidebar-accent: oklch(0.34 0.06 140);
+  --sidebar-accent-foreground: oklch(0.95 0.04 120);
+  --sidebar-border: oklch(1 0 0 / 11%);
+  --sidebar-ring: oklch(0.76 0.17 150);
+
+  --brand-yellow: oklch(0.88 0.16 92);
+  --brand-pink: oklch(0.74 0.22 322);
+  --brand-orange: oklch(0.76 0.17 48);
+  --brand-cyan: oklch(0.82 0.12 211);
 }
 
 @layer base {
@@ -186,30 +213,80 @@
     @apply border-border outline-ring/50;
   }
 
-  body {
-    @apply bg-background text-foreground;
-  }
-
   html {
     @apply font-sans;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--muted);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* فاصله‌ی خطوط بلندتر برای خوانایی متن فارسی */
+    line-height: 1.8;
+  }
+
+  /* تیترها: وزن بهتر و شکستن متوازن خطوط */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* رنگ انتخاب متن */
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 28%, transparent);
+    color: inherit;
+  }
+
+  /* حلقه‌ی فوکوس واضح برای کیبورد */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
   }
 }
 
-* {
-  transition: all 0.3s;
+a,
+button,
+[role="button"],
+input,
+textarea,
+select,
+summary,
+.transition {
+  transition-property:
+    color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
 }
 
+/* این کلاس قبلاً به transition سراسری وابسته بود */
+.chevron {
+  transition: all 0.3s ease;
+}
+
+/* ===== زیرخط لینک‌های منو ===== */
 .animateLi {
   position: relative;
 }
 
-.animateLi::after {
+.animateLi::after,
+.active::after {
   content: "";
   position: absolute;
   bottom: -4px;
   right: 0;
   width: 100%;
   height: 3px;
+  border-radius: 999px;
   background-color: var(--primary);
   transform: scaleX(0);
   transform-origin: right;
@@ -221,18 +298,10 @@
 }
 
 .active::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  right: 0;
-  width: 100%;
-  height: 3px;
-  background-color: var(--primary);
   transform: scaleX(1);
-  transform-origin: right;
-  transition: transform 300ms ease;
 }
 
+/* ===== کارت دسته‌بندی‌ها ===== */
 .categoties-card:hover .chevron {
   background-color: var(--secondary);
   color: var(--primary);
@@ -242,13 +311,10 @@
   transform: translateX(-14px);
 }
 
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--primary) transparent;
-}
-
+/* ===== نوار اسکرول ===== */
 ::-webkit-scrollbar {
   width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -258,29 +324,39 @@ html {
 ::-webkit-scrollbar-thumb {
   background: var(--primary);
   border-radius: 999px;
-  border: 2px solid var(--muted); /* فاصله‌ی ظریف دور نوار، باعث می‌شه باریک‌تر و شیک‌تر دیده بشه */
+  border: 2px solid var(--muted);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.45 0.12 160); /* سبز پررنگ‌تر موقع هاور */
+  background: color-mix(in oklch, var(--primary) 80%, black);
 }
 
-.price-range-slider .slider__thumb {
-  width: 32px;
-  height: 24px;
-  border: none;
-  border-radius: 999px;
-  background: #111;
-  box-shadow: none;
+.modal-animation {
+  top: 20%;
+  visibility: hidden;
+  animation: Modal 0.5s;
+  animation-fill-mode: forwards;
 }
 
-.price-range-slider .slider__step {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #bdbdbd;
+@keyframes Modal {
+  0% {
+    top: 20%;
+    visibility: hidden;
+  }
+
+  100% {
+    top: 50%;
+    visibility: visible;
+  }
 }
 
-.price-range-slider .slider__step[data-filled="true"] {
-  background: var(--primary);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

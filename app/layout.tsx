@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Toaster } from "@/components/ui/toast";
 
 const vazir = localFont({
   src: [
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" className={`h-full antialiased`} dir="rtl">
       <body className={`${vazir.className} min-h-full flex flex-col relative`}>
-        <main className="flex-1">{children}</main>
+        <Toaster timeout={5000} limit={3}>
+          <main className="flex-1">{children}</main>
+        </Toaster>
       </body>
     </html>
   );
