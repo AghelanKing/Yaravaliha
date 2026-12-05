@@ -45,7 +45,7 @@ export default function FlyingButterfly() {
   return (
     <div
       ref={ref}
-      className="relative flex h-96 w-full items-center justify-center"
+      className="relative flex h-50 md:h-96 w-full items-center justify-center"
     >
       {/* لایه ۱: مسیر موج‌دار */}
       <motion.div style={{ x, y, opacity }}>
@@ -70,11 +70,12 @@ export default function FlyingButterfly() {
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           >
             <Image
-              src="/logo2.png"
+              src="/logoFly.png"
               alt="لوگوی پروانه"
               width={240}
               height={163}
               priority
+              className="w-46 md:w-60 md:h-40.75"
             />
           </motion.div>
         </motion.div>

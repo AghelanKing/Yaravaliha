@@ -47,7 +47,7 @@ export default async function Page({ searchParams }: PageProps) {
   return (
     <div className="mt-30 flex flex-col items-center">
       <div className="relative flex text-center max-lg:w-full max-lg:px-4">
-        <AiOutlineProduct className="absolute right-20 -top-1 md:top-0  md:right-26 mt-3.5 rotate-15 rounded-xl bg-sidebar-accent p-2 text-5xl text-primary shadow-sm shadow-primary" />
+        <AiOutlineProduct className="absolute right-15 -top-1 md:top-0  md:right-26 mt-3.5 rotate-15 rounded-xl bg-sidebar-accent p-2 text-5xl text-primary shadow-sm shadow-primary" />
 
         <div className="mr-10 max-lg:mr-0 max-lg:w-full max-lg:text-center">
           <h1 className="sr-only">محصولات آموزشی یاراولی‌ها</h1>

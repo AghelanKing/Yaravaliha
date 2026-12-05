@@ -41,7 +41,7 @@ async function CartItems() {
         title="سبد خریدت خالیه"
         message="هنوز محصولی به سبد خریدت اضافه نکردی."
         Icon={ShoppingBag}
-        className="mx-auto w-full max-w-md rounded-xl border border-border py-12"
+        className="rounded-xl border border-border py-12"
       >
         <Link
           href="/products"

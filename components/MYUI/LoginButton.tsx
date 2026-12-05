@@ -41,7 +41,7 @@ async function LoginButton() {
         render={
           <Button
             variant="outline"
-            className="flex w-full items-center justify-center gap-2 rounded-xl border-primary/20 bg-card py-4.5 text-primary shadow-soft hover:border-primary/40 hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary/30 md:w-auto"
+            className="flex w-full items-center justify-center gap-2 border-primary/20 bg-card py-4.5 text-primary shadow-soft hover:border-primary/40 hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary/30 md:w-auto rounded-lg!"
           />
         }
       >
