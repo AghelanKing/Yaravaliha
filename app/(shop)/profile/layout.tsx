@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import { ReactNode } from "react";
 import LoadingSpinner from "@/components/MYUI/LoadingSpinner";
 import SideNav from "@/components/MYUI/profile/SideNav";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Suspense } from "react";
 import { FaRegCircleUser } from "react-icons/fa6";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function Layout({ children }: { children: ReactNode }) {
   return (

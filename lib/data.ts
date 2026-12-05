@@ -795,3 +795,22 @@ export async function getAdminOrder(orderId: string) {
     order: (data ?? null) as OrderProps["order"] | null,
   };
 }
+
+export async function getSitemapProducts() {
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag("products");
+
+  const { data, error } = await supabase
+    .from("products")
+    .select("id, updated_at")
+    .eq("is_active", true);
+
+  if (error) {
+    console.error("Supabase Error:", error.message);
+    return [];
+  }
+
+  return data ?? [];
+}

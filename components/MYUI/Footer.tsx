@@ -22,10 +22,22 @@ const quickLinks = [
 ];
 
 const grades = [
-  { href: "/products", label: "پایه اول" },
-  { href: "/products", label: "پایه دوم" },
-  { href: "/products", label: "پایه سوم" },
-  { href: "/products", label: "پایه چهارم" },
+  {
+    href: "/products?category=%D9%BE%D8%A7%DB%8C%D9%87%20%D8%A7%D9%88%D9%84",
+    label: "پایه اول",
+  },
+  {
+    href: "/products?category=%D9%BE%D8%A7%DB%8C%D9%87%20%D8%AF%D9%88%D9%85",
+    label: "پایه دوم",
+  },
+  {
+    href: "/products?category=%D9%BE%D8%A7%DB%8C%D9%87%20%D8%B3%D9%88%D9%85",
+    label: "پایه سوم",
+  },
+  {
+    href: "/products?category=%D9%BE%D8%A7%DB%8C%D9%87%20%DA%86%D9%87%D8%A7%D8%B1%D9%85",
+    label: "پایه چهارم",
+  },
 ];
 
 const highlights = [
@@ -83,11 +95,12 @@ export default function Footer() {
                 <span dir="ltr">0991 369 1898</span>
               </a>
               <a
-                href="#contact"
+                href="https://eitaa.com/@Askarzadeh_yaravaliha"
+                target="_blank"
                 className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-bold text-primary-foreground ring-1 ring-white/25 transition hover:-translate-y-0.5 hover:bg-white/20"
               >
                 <Send className="size-4" />
-                کانال ایتا
+                ادمین ایتا
               </a>
             </div>
           </div>
@@ -226,7 +239,8 @@ export default function Footer() {
           </ul>
 
           <a
-            href="#contact"
+            href="https://eitaa.com/askarzade_yaravali"
+            target="_blank"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-3 text-sm font-bold ring-1 ring-white/25 transition hover:-translate-y-0.5 hover:bg-white/25"
           >
             <SocialEitaColor className="size-5" />

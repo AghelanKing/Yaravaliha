@@ -12,7 +12,7 @@ function Logo({
     <Link href={"/"}>
       <Image
         src="/logo.png"
-        alt="Yaravaliha Logo"
+        alt="لوگوی یاراولی‌ها"
         width={width}
         height={height}
       />

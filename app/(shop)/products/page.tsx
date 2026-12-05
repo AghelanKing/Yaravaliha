@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import AsideSection from "@/components/MYUI/products/AsideSection";
 import FilterPanel from "@/components/MYUI/products/FilterPanel";
 import MobileFilters from "@/components/MYUI/products/MobileFilters";
@@ -5,6 +6,7 @@ import Products from "@/components/MYUI/products/Products";
 import ProductsSelecton from "@/components/MYUI/ProductsSelecton";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
+import { buildOpenGraph } from "@/lib/seo";
 import { Suspense } from "react";
 import { AiOutlineProduct } from "react-icons/ai";
 
@@ -21,13 +23,35 @@ type PageProps = {
   }>;
 };
 
+export async function generateMetadata({
+  searchParams,
+}: PageProps): Promise<Metadata> {
+  const { q } = await searchParams;
+  const isSearch = Boolean(q?.trim());
+
+  return {
+    title: "محصولات آموزشی",
+    description:
+      "خرید فلش‌کارت آموزشی، بازی‌های یادگیری و ابزارهای کمک‌درسی پایه‌های اول تا چهارم دبستان؛ مشاهده و فیلتر محصولات آموزشی یاراولی‌ها بر اساس دسته‌بندی و قیمت.",
+    alternates: {
+      canonical: "/products",
+    },
+    openGraph: buildOpenGraph("/products"),
+    robots: isSearch
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
+  };
+}
+
 export default async function Page({ searchParams }: PageProps) {
   return (
     <div className="mt-30 flex flex-col items-center">
       <div className="relative flex text-center max-lg:w-full max-lg:px-4">
-        <AiOutlineProduct className="absolute right-26 mt-3.5 rotate-15 rounded-xl bg-sidebar-accent p-2 text-5xl text-primary shadow-sm shadow-primary" />
+        <AiOutlineProduct className="absolute right-20 -top-1 md:top-0  md:right-26 mt-3.5 rotate-15 rounded-xl bg-sidebar-accent p-2 text-5xl text-primary shadow-sm shadow-primary" />
 
         <div className="mr-10 max-lg:mr-0 max-lg:w-full max-lg:text-center">
+          <h1 className="sr-only">محصولات آموزشی یاراولی‌ها</h1>
+
           <TextGenerateEffect
             classNameWord="text-xl md:text-4xl!"
             words="محصولات آموزشی یاراولی‌ها"

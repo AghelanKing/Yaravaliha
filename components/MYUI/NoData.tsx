@@ -20,7 +20,7 @@ function NoData({
     >
       <Icon className="size-17 rounded-xl bg-muted p-4 text-primary" />
 
-      <h1 className="mt-3 text-2xl font-bold">{title}</h1>
+      <h2 className="mt-3 text-2xl font-bold">{title}</h2>
 
       <p className="mt-3 text-gray-500">{message}</p>
 

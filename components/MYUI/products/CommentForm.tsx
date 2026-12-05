@@ -60,9 +60,9 @@ function CommentForm({
   return (
     <CommentContext.Provider value={{ setRate, rate }}>
       <div className="my-5 p-2">
-        <h1 className="text-center text-2xl font-bold">
+        <h2 className="text-center text-2xl font-bold">
           امتیاز و دیدگاه خود را ثبت کنید.
-        </h1>
+        </h2>
 
         <h4 className="mt-2 text-center text-muted-foreground">
           {productName}

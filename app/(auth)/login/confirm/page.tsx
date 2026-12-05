@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import ConfirmCode from "@/components/MYUI/ConfirmCode";
 import Logo from "@/components/MYUI/Logo";
 import { Button } from "@/components/ui/button";
 import { TextAnimate } from "@/components/ui/text-animate";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
+
+export const metadata: Metadata = {
+  title: "تأیید کد ورود",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function Page() {
   return (

@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import LoadingSpinner from "@/components/MYUI/LoadingSpinner";
 import { Suspense } from "react";
 import { getOrder } from "@/lib/data";
 import { formatToman, getCurrentTime } from "@/lib/utils";
 import { redirect } from "next/navigation";
+
+export const metadata: Metadata = {
+  title: "پرداخت سفارش",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 type Props = {
   searchParams: Promise<{
@@ -47,7 +56,7 @@ async function PaymentContent({ searchParams }: Props) {
   }
 
   return (
-    <main className="container mx-auto mt-30 px-7 py-10">
+    <div className="container mx-auto mt-30 px-7 py-10">
       <div className="mx-auto max-w-lg rounded-2xl border p-6 flex flex-col gap-6">
         <h1 className="text-xl font-bold">پرداخت سفارش</h1>
 
@@ -60,6 +69,6 @@ async function PaymentContent({ searchParams }: Props) {
           برای تکمیل سفارش، وارد مرحله پرداخت شوید.
         </p>
       </div>
-    </main>
+    </div>
   );
 }

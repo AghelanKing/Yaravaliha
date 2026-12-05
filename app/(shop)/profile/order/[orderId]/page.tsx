@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import LoadingSpinner from "@/components/MYUI/LoadingSpinner";
 import OrderDetails from "@/components/MYUI/profile/OrderDetails";
 import { getCurrentUserProfile, getUserOrder } from "@/lib/data";
 import { redirect, notFound } from "next/navigation";
 import { Suspense } from "react";
+
+export const metadata: Metadata = {
+  title: "جزئیات سفارش",
+};
 
 type Props = {
   params: Promise<{
@@ -12,7 +17,9 @@ type Props = {
 
 export default async function Page({ params }: Props) {
   return (
-    <main className="min-w-0 flex-1 space-y-6">
+    <div className="min-w-0 flex-1 space-y-6">
+      <h1 className="sr-only">جزئیات سفارش</h1>
+
       <Suspense
         fallback={
           <LoadingSpinner
@@ -24,7 +31,7 @@ export default async function Page({ params }: Props) {
       >
         <PageWithData params={params} />
       </Suspense>
-    </main>
+    </div>
   );
 }
 

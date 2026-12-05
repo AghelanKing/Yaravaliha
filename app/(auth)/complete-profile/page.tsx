@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import CompleteForm from "@/components/MYUI/CompleteForm";
 import Logo from "@/components/MYUI/Logo";
 import { TextAnimate } from "@/components/ui/text-animate";
+
+export const metadata: Metadata = {
+  title: "تکمیل اطلاعات کاربری",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function Page() {
   return (

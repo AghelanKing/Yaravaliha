@@ -57,7 +57,7 @@ function EditProfile({
   return (
     <form action={formAction} className="mt-5 flex flex-col gap-6">
       <div className="space-y-2">
-        <h1 className="text-xl font-bold">ویرایش پروفایل</h1>
+        <h2 className="text-xl font-bold">ویرایش پروفایل</h2>
         <p className="text-sm text-muted-foreground">
           اطلاعات حساب کاربری خود را ویرایش کنید.
         </p>

@@ -9,6 +9,7 @@ import PurchaseBar from "./PurchaseBar";
 import ProductReviews from "./ProductReviews";
 import { connection } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const spanClassName = "text-sm font-medium text-muted-foreground";
 
@@ -51,8 +52,36 @@ async function Product({ params, searchParams }: PageProp) {
   const defultQuantity = cartItems.find(
     (item) => item.product?.id === productId,
   )?.quantity;
+
+  // قیمت در دیتابیس تومان ذخیره شده؛ Schema.org به واحد IRR (ریال) نیاز دارد.
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    ...(short_description ? { description: short_description } : {}),
+    image: images.map((image) => image.image_url),
+    url: `${SITE_URL}/products/${id}`,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers: {
+      "@type": "Offer",
+      url: `${SITE_URL}/products/${id}`,
+      price: price * 10,
+      priceCurrency: "IRR",
+      availability:
+        stock_quantity > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+    },
+  };
+
   return (
     <section className="relative flex w-full flex-col items-center pb-24 xl:pb-0">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="grid w-[93%] grid-cols-1 items-start gap-10 xl:grid-cols-[minmax(0,1fr)_370px]">
         <div className="flex min-w-0 flex-col items-start gap-3 lg:flex-row lg:items-start lg:gap-10 xl:col-start-1 xl:row-start-1">
           <div className="flex w-full justify-center lg:w-[40%] lg:justify-start">

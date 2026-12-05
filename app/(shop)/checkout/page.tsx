@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import CheckoutForm from "@/components/MYUI/checkout/CheckoutForm";
 import Header from "@/components/MYUI/checkout/Header";
 import OrderSummary from "@/components/MYUI/checkout/OrderSummary";
@@ -5,9 +6,17 @@ import LoadingSpinner from "@/components/MYUI/LoadingSpinner";
 import { getCartItems, getCurrentUserProfile } from "@/lib/data";
 import { Suspense } from "react";
 
+export const metadata: Metadata = {
+  title: "تکمیل سفارش",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 export default async function CheckoutPage() {
   return (
-    <main className="container mx-auto py-10 px-7! mt-30">
+    <div className="container mx-auto py-10 px-7! mt-30">
       <Header />
 
       <Suspense
@@ -19,7 +28,7 @@ export default async function CheckoutPage() {
       >
         <ChecoutWithData />
       </Suspense>
-    </main>
+    </div>
   );
 }
 

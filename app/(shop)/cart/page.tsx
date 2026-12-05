@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import CartItems from "@/components/MYUI/cart/CartItems";
 import LoadingSpinner from "@/components/MYUI/LoadingSpinner";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
@@ -5,12 +6,22 @@ import { ShoppingBag } from "lucide-react";
 import { Suspense } from "react";
 import { PiWarningDiamond } from "react-icons/pi";
 
+export const metadata: Metadata = {
+  title: "سبد خرید",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 export default async function Page() {
   return (
     <div className="mt-30 flex flex-col items-center">
       <div className="flex relative">
         <ShoppingBag className="bg-sidebar-accent mt-3.5 size-12 text-primary text-5xl p-2 rounded-xl absolute right-1 rotate-15 shadow-sm shadow-primary" />
         <div className="mr-10">
+          <h1 className="sr-only">سبد خرید شما</h1>
+
           <TextGenerateEffect
             classNameWord="text-xl md:text-4xl!"
             words={"سبد خرید شما"}

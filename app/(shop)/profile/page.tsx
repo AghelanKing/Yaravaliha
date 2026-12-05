@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import LoadingSpinner from "@/components/MYUI/LoadingSpinner";
 import OrderCard from "@/components/MYUI/profile/OrderCard";
 import { getCurrentUserProfile, getOrdersStats } from "@/lib/data";
@@ -9,9 +10,13 @@ import {
   TbShoppingBagX,
 } from "react-icons/tb";
 
+export const metadata: Metadata = {
+  title: "پیشخوان",
+};
+
 export default async function Page() {
   return (
-    <main className="min-w-0 flex-1 space-y-6">
+    <div className="min-w-0 flex-1 space-y-6">
       <Suspense
         fallback={
           <LoadingSpinner
@@ -23,7 +28,7 @@ export default async function Page() {
       >
         <PageWithData />
       </Suspense>
-    </main>
+    </div>
   );
 }
 
@@ -79,7 +84,7 @@ async function PageWithData() {
       </div>
 
       <div>
-        <h1 className="text-2xl font-bold mb-5">آخرین سفارش</h1>
+        <h2 className="text-2xl font-bold mb-5">آخرین سفارش</h2>
         {stats.current && <OrderCard order={stats.current} />}
       </div>
     </>

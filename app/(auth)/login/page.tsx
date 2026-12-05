@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Login from "@/components/MYUI/Login";
 import Logo from "@/components/MYUI/Logo";
 import { TextAnimate } from "@/components/ui/text-animate";
+
+export const metadata: Metadata = {
+  title: "ورود به حساب کاربری",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function Page() {
   return (
