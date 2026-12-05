@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Slider } from "../../ui/slider";
 import { formatToman } from "@/lib/utils";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -11,11 +11,24 @@ const MAX_PRICE = 2_000_000;
 const STEP = 20_000;
 
 function PriceFilter() {
-  const [price, setPrice] = useState<number[]>([0, 2_000_000]);
-
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
+
+  const urlMin = Number(searchParams.get("minPrice")) || MIN_PRICE;
+  const urlMax = Number(searchParams.get("maxPrice")) || MAX_PRICE;
+
+  const [price, setPrice] = useState<number[]>([urlMin, urlMax]);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setPrice((prev) =>
+        prev[0] === urlMin && prev[1] === urlMax ? prev : [urlMin, urlMax],
+      );
+    }, 0);
+
+    return () => window.clearTimeout(id);
+  }, [urlMin, urlMax]);
 
   function handlePriceChange(value: number[]) {
     const params = new URLSearchParams(searchParams);

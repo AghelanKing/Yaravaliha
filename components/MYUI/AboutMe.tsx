@@ -1,7 +1,7 @@
 import { BookOpenText } from "lucide-react";
 import { BlurFade } from "../ui/blur-fade";
 import { TextGenerateEffect } from "../ui/text-generate-effect";
-import FlyingButterfly from "./FlyingButterfly";
+import Logo from "./Logo";
 
 const WAVE_HEIGHT = "h-10 sm:h-14 md:h-20";
 
@@ -28,65 +28,59 @@ function AboutMe() {
         <div className="pointer-events-none absolute -right-24 top-16 -z-10 size-72 rounded-full bg-brand-yellow/10 blur-3xl" />
         <div className="pointer-events-none absolute -left-24 bottom-16 -z-10 size-72 rounded-full bg-brand-cyan/10 blur-3xl" />
 
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 md:grid-cols-12 md:gap-14">
-          <div className="md:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full bg-background px-4 py-2 text-sm font-bold text-primary shadow-soft">
-              <BookOpenText className="size-4" />
-              درباره‌ی ما
-            </span>
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center sm:px-6">
+          <BlurFade direction="down" inView inViewMargin="-40px">
+            <Logo width={140} height={120} />
+          </BlurFade>
 
-            <TextGenerateEffect
-              classNameWord="mt-6 text-3xl! font-extrabold leading-[1.6] text-primary sm:text-4xl!"
-              words="یادگیری رو برای بچه‌ها شیرین می‌کنیم"
-              duration={0.12}
-            />
+          <span className="mt-8 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-primary">
+            <BookOpenText className="size-4" />
+            درباره‌ی ما
+          </span>
 
-            <div className="mb-7 mt-4 flex gap-1.5" aria-hidden="true">
-              <span className="h-1.5 w-12 rounded-full bg-primary" />
-              <span className="h-1.5 w-4 rounded-full bg-brand-yellow" />
-              <span className="h-1.5 w-2 rounded-full bg-brand-pink" />
-            </div>
+          <TextGenerateEffect
+            classNameWord="mt-4 text-2xl! font-extrabold leading-[1.6] text-primary sm:text-4xl!"
+            words="یادگیری رو برای بچه‌ها شیرین می‌کنیم"
+            duration={0.12}
+          />
 
-            <p className="text-base leading-8 text-muted-foreground sm:text-lg sm:leading-9">
-              کار ما از سال 1401 با یک هدف ساده شروع شد: ساخت وسایل کمک‌آموزشی
-              برای دانش‌آموزان پایه‌ی اول؛ محصولاتی که بچه‌ها با دست و چشم و
-              بازی یاد بگیرن، نه فقط با حفظ کردن.
-            </p>
-
-            <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg sm:leading-9">
-              با استقبال معلم‌ها و خانواده‌ها، مسیرمون رو ادامه دادیم و برای
-              پایه‌های دوم، سوم و چهارم هم محصول ساختیم. بعد سراغ نیاز خود
-              آموزگاران رفتیم و ابزارهایی طراحی کردیم که تدریس رو راحت‌تر و
-              جذاب‌تر می‌کنه. امروز بیش از ۳۰ محصول آموزشی داریم و هنوز هم ساختن
-              رو ادامه می‌دیم.
-            </p>
-
-            <div className="mt-9 grid grid-cols-3 gap-3 sm:gap-4">
-              {stats.map((stat, index) => (
-                <BlurFade
-                  key={stat.label}
-                  inViewMargin="-10px"
-                  inView
-                  delay={index * 0.1}
-                  className="rounded-2xl border border-border bg-card px-2 py-5 text-center shadow-soft"
-                >
-                  <div className={`text-2xl font-black sm:text-3xl ${stat.color}`}>
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                    {stat.label}
-                  </div>
-                </BlurFade>
-              ))}
-            </div>
+          <div className="mb-7 mt-4 flex gap-1.5" aria-hidden="true">
+            <span className="h-1.5 w-12 rounded-full bg-primary" />
+            <span className="h-1.5 w-4 rounded-full bg-brand-yellow" />
+            <span className="h-1.5 w-2 rounded-full bg-brand-pink" />
           </div>
 
-          <div className="md:col-span-5">
-            <div className="relative mx-auto flex max-w-sm items-center justify-center overflow-hidden rounded-[2.5rem] border border-white/60 bg-background/65 px-6 py-10 shadow-soft-lg">
-              <div className="pointer-events-none absolute -right-16 -top-16 size-44 rounded-full bg-brand-yellow/15 blur-2xl" />
-              <div className="pointer-events-none absolute -bottom-16 -left-16 size-44 rounded-full bg-brand-pink/10 blur-2xl" />
-              <FlyingButterfly />
-            </div>
+          <p className="text-base leading-8 text-muted-foreground sm:text-lg sm:leading-9">
+            کار ما از سال 1401 با یک هدف ساده شروع شد: ساخت وسایل کمک‌آموزشی
+            برای دانش‌آموزان پایه‌ی اول؛ محصولاتی که بچه‌ها با دست و چشم و
+            بازی یاد بگیرن، نه فقط با حفظ کردن.
+          </p>
+
+          <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg sm:leading-9">
+            با استقبال معلم‌ها و خانواده‌ها، مسیرمون رو ادامه دادیم و برای
+            پایه‌های دوم، سوم و چهارم هم محصول ساختیم. بعد سراغ نیاز خود
+            آموزگاران رفتیم و ابزارهایی طراحی کردیم که تدریس رو راحت‌تر و
+            جذاب‌تر می‌کنه. امروز بیش از ۳۰ محصول آموزشی داریم و هنوز هم ساختن
+            رو ادامه می‌دیم.
+          </p>
+
+          <div className="mt-9 grid w-full grid-cols-3 gap-2 sm:gap-4">
+            {stats.map((stat, index) => (
+              <BlurFade
+                key={stat.label}
+                inViewMargin="-10px"
+                inView
+                delay={index * 0.1}
+                className="rounded-2xl border border-border bg-card px-2 py-5 text-center shadow-soft"
+              >
+                <div className={`text-2xl font-black sm:text-3xl ${stat.color}`}>
+                  {stat.value}
+                </div>
+                <div className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                  {stat.label}
+                </div>
+              </BlurFade>
+            ))}
           </div>
         </div>
       </section>

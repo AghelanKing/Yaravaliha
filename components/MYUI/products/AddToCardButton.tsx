@@ -18,13 +18,16 @@ function AddToCardButton({
   isAddToCart,
   defultQuantity,
   stock_quantity,
+  variant = "card",
 }: {
   userId?: string;
   productId?: string;
   isAddToCart: boolean;
   defultQuantity: number;
   stock_quantity: number;
+  variant?: "card" | "bar";
 }) {
+  const isBar = variant === "bar";
   const initialState: CartState = {
     message: "",
     success: false,
@@ -42,8 +45,14 @@ function AddToCardButton({
 
   if (!userId) {
     return (
-      <Link href="/login">
-        <Button className="mt-6 w-full py-6 text-lg">افزودن به سبد خرید</Button>
+      <Link href="/login" className={isBar ? "block" : undefined}>
+        <Button
+          className={
+            isBar ? "w-full py-2.5 text-sm" : "mt-6 w-full py-6 text-lg"
+          }
+        >
+          افزودن به سبد خرید
+        </Button>
       </Link>
     );
   }
@@ -54,18 +63,21 @@ function AddToCardButton({
       productId={productId}
       defultQuantity={defultQuantity}
       stock_quantity={stock_quantity}
+      variant={variant}
     />
   ) : (
     <form action={formAction}>
       <Button
         type="submit"
-        className="mt-2.5 w-full py-6 text-lg"
+        className={
+          isBar ? "w-full py-2.5 text-sm" : "mt-2.5 w-full py-6 text-lg"
+        }
         disabled={isPending}
       >
         {isPending ? "در حال افزودن..." : "افزودن به سبد خرید"}
       </Button>
 
-      {state.message && (
+      {!isBar && state.message && (
         <p
           className={`mt-3 text-center text-sm ${
             state.success ? "text-primary" : "text-destructive"

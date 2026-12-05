@@ -1,7 +1,7 @@
 import LoadingSpinner from "@/components/MYUI/LoadingSpinner";
 import OrderDetails from "@/components/MYUI/profile/OrderDetails";
 import { getCurrentUserProfile, getUserOrder } from "@/lib/data";
-import { redirect } from "next/navigation";
+import { redirect, notFound } from "next/navigation";
 import { Suspense } from "react";
 
 type Props = {
@@ -30,6 +30,11 @@ export default async function Page({ params }: Props) {
 
 async function PageWithData({ params }: Props) {
   const { orderId } = await params;
+
+  if (!orderId) {
+    notFound();
+  }
+
   const { user, profile } = await getCurrentUserProfile();
 
   if (!user || !profile) {
@@ -37,11 +42,14 @@ async function PageWithData({ params }: Props) {
   }
 
   if (profile.is_admin) {
-    redirect("/profile/admin");
+    redirect(`/profile/admin/order/${orderId}`);
   }
 
   const order = await getUserOrder(orderId);
-  console.log(order);
+
+  if (!order || order.length === 0) {
+    notFound();
+  }
 
   return (
     <div>

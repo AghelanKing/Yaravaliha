@@ -50,7 +50,7 @@ async function ProductReviews({
       </div>
 
       <div className="relative mt-5 flex w-full flex-col gap-5 md:flex-row">
-        <div className="sticky top-24 h-fit w-full self-start rounded-xl border border-muted p-3 md:w-[40%]">
+        <div className="md:sticky top-24 h-fit w-full self-start rounded-xl border border-muted p-3 md:w-[40%]">
           <div className="flex flex-col gap-4">
             <div className="border-b border-border py-3">
               <span className="text-3xl font-bold">

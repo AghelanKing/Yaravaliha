@@ -5,8 +5,9 @@ import { Button } from "../ui/button";
 import { signOut } from "@/app/actions/auth";
 import { toast } from "@/components/ui/toast";
 import { useTransition } from "react";
+import { cn } from "cn";
 
-function SignoutButton() {
+function SignoutButton({ className }: { className?: string }) {
   const [isPending, startTransition] = useTransition();
 
   function handleSignOut() {
@@ -38,7 +39,7 @@ function SignoutButton() {
       onClick={handleSignOut}
       disabled={isPending}
       variant={"destructive"}
-      className={"py-5 flex gap-x-1 w-full justify-start"}
+      className={cn("py-5 flex gap-x-1 w-full justify-start", className)}
     >
       <LogOut className="text-lg" />
       {isPending ? "در حال خروج..." : "خروج از حساب کاربری"}

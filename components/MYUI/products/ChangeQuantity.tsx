@@ -12,11 +12,14 @@ function ChangeQuantity({
   productId,
   defultQuantity,
   stock_quantity,
+  variant = "card",
 }: {
   productId?: string;
   defultQuantity: number;
   stock_quantity: number;
+  variant?: "card" | "bar";
 }) {
+  const isBar = variant === "bar";
   const [quantity, setQuantity] = useState(defultQuantity);
   const [isPending, setIsPending] = useState(false);
   const [message, setMessage] = useState("");
@@ -127,18 +130,40 @@ function ChangeQuantity({
   const shouldShowDelete = quantity <= 1 || stock_quantity <= 0;
 
   return (
-    <div className="w-full flex flex-wrap items-center mt-7 gap-4">
-      <div className="w-[60%] flex border rounded-xl p-0.5">
+    <div
+      className={
+        isBar
+          ? "flex w-full items-center gap-2"
+          : "w-full flex flex-wrap items-center mt-7 gap-4"
+      }
+    >
+      <div
+        className={
+          isBar
+            ? "flex w-full border rounded-lg p-0.5"
+            : "w-[60%] flex border rounded-xl p-0.5"
+        }
+      >
         <Button
           type="button"
           disabled={isPending || quantity >= stock_quantity}
-          className="py-6 px-4 rounded-xl disabled:cursor-not-allowed"
+          className={
+            isBar
+              ? "py-2.5 px-2 rounded-lg disabled:cursor-not-allowed"
+              : "py-6 px-4 rounded-xl disabled:cursor-not-allowed"
+          }
           onClick={handleIncrease}
         >
           <Plus className="size-5" />
         </Button>
 
-        <span className="flex-1 flex justify-center items-center text-3xl font-bold text-primary">
+        <span
+          className={
+            isBar
+              ? "flex-1 flex justify-center items-center text-xl font-bold text-primary"
+              : "flex-1 flex justify-center items-center text-3xl font-bold text-primary"
+          }
+        >
           <span className="text-sm text-gray-400! ml-1">
             {quantity >= stock_quantity && "حداکثر"}
           </span>
@@ -150,7 +175,11 @@ function ChangeQuantity({
             type="button"
             disabled={isPending}
             onClick={handleDelete}
-            className="py-6 px-4 rounded-xl disabled:cursor-not-allowed"
+            className={
+              isBar
+                ? "py-2.5 px-2 rounded-lg disabled:cursor-not-allowed"
+                : "py-6 px-4 rounded-xl disabled:cursor-not-allowed"
+            }
           >
             {isPending ? (
               <span className="size-5 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -162,7 +191,11 @@ function ChangeQuantity({
           <Button
             type="button"
             disabled={isPending}
-            className="py-6 px-4 rounded-xl disabled:cursor-not-allowed"
+            className={
+              isBar
+                ? "py-2.5 px-2 rounded-lg disabled:cursor-not-allowed"
+                : "py-6 px-4 rounded-xl disabled:cursor-not-allowed"
+            }
             onClick={handleDecrease}
           >
             <Minus className="size-5" />
@@ -170,26 +203,30 @@ function ChangeQuantity({
         )}
       </div>
 
-      <div className="w-[40%] flex items-center">
-        <Link href="/cart" className="text-xs text-gray-500">
-          مشاهده <span className="mr-px text-primary text-sm">سبد خرید</span>
-        </Link>
-      </div>
+      {!isBar && (
+        <div className="w-[40%] flex items-center">
+          <Link href="/cart" className="text-xs text-gray-500">
+            مشاهده <span className="mr-px text-primary text-sm">سبد خرید</span>
+          </Link>
+        </div>
+      )}
 
-      {quantity > stock_quantity && stock_quantity > 0 && (
+      {!isBar && quantity > stock_quantity && stock_quantity > 0 && (
         <p className="w-full text-sm text-destructive">
           موجودی فعلی محصول {stock_quantity} عدد است. برای ادامه، تعداد را کاهش
           دهید.
         </p>
       )}
 
-      {stock_quantity === 0 && (
+      {!isBar && stock_quantity === 0 && (
         <p className="w-full text-sm text-destructive">
           این محصول در حال حاضر ناموجود است.
         </p>
       )}
 
-      {message && <p className="w-full text-sm text-destructive">{message}</p>}
+      {!isBar && message && (
+        <p className="w-full text-sm text-destructive">{message}</p>
+      )}
     </div>
   );
 }

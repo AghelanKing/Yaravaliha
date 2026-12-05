@@ -41,19 +41,17 @@ async function LoginButton() {
         render={
           <Button
             variant="outline"
-            className="flex w-full items-center justify-center gap-2 rounded-xl border-primary/20 bg-card px-5 py-4.5 text-primary shadow-soft hover:border-primary/40 hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary/30 md:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border-primary/20 bg-card py-4.5 text-primary shadow-soft hover:border-primary/40 hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary/30 md:w-auto"
           />
         }
       >
         <FaRegUser className="size-4 shrink-0" />
 
-        <span className="max-w-40 truncate text-sm font-semibold">
-          {profile
-            ? `${profile.first_name} ${profile.last_name}`
-            : "حساب کاربری"}
+        <span className="hidden text-sm font-semibold max-lg:inline">
+          حساب کاربری
         </span>
 
-        <IoIosArrowDown className="size-4 shrink-0" />
+        <IoIosArrowDown className="size-3 shrink-0" />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
@@ -98,21 +96,25 @@ async function LoginButton() {
             </DropdownMenuItem>
           )}
 
-          <DropdownMenuItem
-            render={<Link href="/profile/orders" />}
-            className="cursor-pointer gap-3 rounded-xl px-3 py-3 text-sm font-medium text-foreground transition-colors focus:bg-primary/10 focus:text-primary"
-          >
-            <Package className="size-4 text-primary" />
-            سفارش‌های من
-          </DropdownMenuItem>
+          {!profile?.is_admin && (
+            <>
+              <DropdownMenuItem
+                render={<Link href="/profile/order" />}
+                className="cursor-pointer gap-3 rounded-xl px-3 py-3 text-sm font-medium text-foreground transition-colors focus:bg-primary/10 focus:text-primary"
+              >
+                <Package className="size-4 text-primary" />
+                سفارش‌های من
+              </DropdownMenuItem>
 
-          <DropdownMenuItem
-            render={<Link href="/cart" />}
-            className="cursor-pointer gap-3 rounded-xl px-3 py-3 text-sm font-medium text-foreground transition-colors focus:bg-primary/10 focus:text-primary"
-          >
-            <ShoppingBag className="size-4 text-primary" />
-            سبد خرید من
-          </DropdownMenuItem>
+              <DropdownMenuItem
+                render={<Link href="/cart" />}
+                className="cursor-pointer gap-3 rounded-xl px-3 py-3 text-sm font-medium text-foreground transition-colors focus:bg-primary/10 focus:text-primary"
+              >
+                <ShoppingBag className="size-4 text-primary" />
+                سبد خرید من
+              </DropdownMenuItem>
+            </>
+          )}
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator className="my-1.5 bg-primary/10" />

@@ -1,4 +1,6 @@
 import AsideSection from "@/components/MYUI/products/AsideSection";
+import FilterPanel from "@/components/MYUI/products/FilterPanel";
+import MobileFilters from "@/components/MYUI/products/MobileFilters";
 import Products from "@/components/MYUI/products/Products";
 import ProductsSelecton from "@/components/MYUI/ProductsSelecton";
 import { TextAnimate } from "@/components/ui/text-animate";
@@ -22,10 +24,10 @@ type PageProps = {
 export default async function Page({ searchParams }: PageProps) {
   return (
     <div className="mt-30 flex flex-col items-center">
-      <div className="relative flex text-center">
+      <div className="relative flex text-center max-lg:w-full max-lg:px-4">
         <AiOutlineProduct className="absolute right-26 mt-3.5 rotate-15 rounded-xl bg-sidebar-accent p-2 text-5xl text-primary shadow-sm shadow-primary" />
 
-        <div className="mr-10">
+        <div className="mr-10 max-lg:mr-0 max-lg:w-full max-lg:text-center">
           <TextGenerateEffect
             classNameWord="text-xl md:text-4xl!"
             words="محصولات آموزشی یاراولی‌ها"
@@ -40,7 +42,7 @@ export default async function Page({ searchParams }: PageProps) {
           <TextAnimate
             startOnView
             once
-            className="mx-auto w-150 text-sm text-gray-400"
+            className="mx-auto w-150 max-lg:w-full text-sm text-gray-400"
           >
             با مجموعه‌ای از ابزارها و محصولات کمک‌آموزشی یاراولی‌ها، یادگیری رو
             برای بچه‌ها ساده‌تر، جذاب‌تر و لذت‌بخش‌تر کنیم. محصولات ما برای
@@ -50,8 +52,12 @@ export default async function Page({ searchParams }: PageProps) {
         </div>
       </div>
 
-      <div className="relative mt-6 flex w-full gap-5 p-7">
+      <div className="relative mt-6 flex w-full flex-col gap-5 p-4 sm:p-5 lg:flex-row lg:p-7">
         <AsideSection />
+
+        <MobileFilters>
+          <FilterPanel />
+        </MobileFilters>
 
         <Suspense fallback={<ProductsSelecton />}>
           <ProductsWithFilter searchParams={searchParams} />

@@ -90,7 +90,7 @@ function ChangeQuantityCartItem({
   const shouldShowDelete = quantity <= 1 || stock_quantity <= 0;
 
   return (
-    <div className="w-[85%] flex flex-col gap-2">
+    <div className="w-full flex flex-col gap-2 sm:w-[85%]">
       <div className="flex border rounded-xl p-0.5">
         <Button
           type="button"
@@ -124,7 +124,10 @@ function ChangeQuantityCartItem({
               </Button>
             </ModalOpen>
 
-            <ModalWindow width="w-[35%]" name="deleteCartItem">
+            <ModalWindow
+              width="w-[92%] max-w-sm md:w-[35%]"
+              name="deleteCartItem"
+            >
               <DeleteCartItem productId={productId} />
             </ModalWindow>
           </Modal>

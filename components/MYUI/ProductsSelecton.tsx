@@ -52,7 +52,7 @@ function ProductCardSkeleton() {
 function ProductsSelecton() {
   return (
     <div
-      className="w-[80%]"
+      className="w-full lg:w-[80%]"
       role="status"
       aria-label="در حال بارگذاری محصولات"
     >

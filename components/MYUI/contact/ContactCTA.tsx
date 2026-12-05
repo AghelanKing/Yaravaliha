@@ -19,7 +19,7 @@ function ContactCTA() {
 
       <TextAnimate
         as="p"
-        by="text"
+        by="word"
         animation="fadeIn"
         delay={0.3}
         className="mx-auto mt-4 max-w-xl text-sm leading-8 text-gray-600"

@@ -78,7 +78,7 @@ async function OrderCard({ order, href }: OrderCardProps) {
           ))}
         </ul>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 mt-3">
           <div className="flex items-baseline gap-2">
             <span className="text-xs text-muted-foreground">مبلغ نهایی</span>
 

@@ -32,12 +32,25 @@ async function OrdersList() {
       <h1 className="text-2xl font-bold">سفارش‌های من</h1>
 
       <Tabs defaultValue="all" className="w-full">
-        <TabsList className="flex h-auto w-130 flex-wrap justify-start gap-1">
-          <TabsTrigger value="all">همه سفارش‌ها</TabsTrigger>
-          <TabsTrigger value="current">جاری</TabsTrigger>
-          <TabsTrigger value="delivered">تحویل داده شده</TabsTrigger>
-          <TabsTrigger value="refunded">مرجوع شده</TabsTrigger>
-          <TabsTrigger value="cancelled">لغو شده</TabsTrigger>
+        <TabsList className="flex h-auto w-full max-w-full justify-start gap-1 overflow-x-auto lg:w-130">
+          <TabsTrigger value="all" className="shrink-0 px-3 py-1.5">
+            همه سفارش‌ها
+          </TabsTrigger>
+          <TabsTrigger value="current" className="shrink-0 px-3 py-1.5">
+            جاری
+          </TabsTrigger>
+          <TabsTrigger value="delivered" className="shrink-0 px-3 py-1.5">
+            تحویل داده شده
+          </TabsTrigger>
+          <TabsTrigger value="refunded" className="shrink-0 px-3 py-1.5">
+            مرجوع شده
+          </TabsTrigger>
+          <TabsTrigger value="cancelled" className="shrink-0 px-3 py-1.5">
+            لغو شده
+          </TabsTrigger>
+          <TabsTrigger value="failed" className="shrink-0 px-3 py-1.5">
+            ناموفق
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="all">
@@ -52,7 +65,7 @@ async function OrdersList() {
           <OrdersContent
             orders={orders.current}
             title="سفارش جاری ندارید"
-            message="در حال حاضر هیچ سفارش در حال پردازش یا ارسالی ندارید."
+            message="در حال حاضر سفارش در انتظار پرداخت، در حال بسته‌بندی یا ارسال ندارید."
           />
         </TabsContent>
 
@@ -77,6 +90,14 @@ async function OrdersList() {
             orders={orders.cancelled}
             title="سفارش لغوشده‌ای ندارید"
             message="سفارش‌هایی که لغو شوند، در این قسمت نمایش داده می‌شوند."
+          />
+        </TabsContent>
+
+        <TabsContent value="failed">
+          <OrdersContent
+            orders={orders.failed}
+            title="سفارش ناموفقی ندارید"
+            message="سفارش‌هایی که پرداخت آن‌ها ناموفق بوده، در این قسمت نمایش داده می‌شوند."
           />
         </TabsContent>
       </Tabs>

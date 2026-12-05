@@ -65,11 +65,17 @@ function ReviewsButton({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <ModalWindow width="w-[30%]" name="deleteComment">
+      <ModalWindow
+        width="w-[92%] max-w-sm md:w-[30%]"
+        name="deleteComment"
+      >
         <DeleteComment productId={productId} commentId={commentId} />
       </ModalWindow>
 
-      <ModalWindow width="w-[35%]" name="editComment">
+      <ModalWindow
+        width="w-[92%] max-w-md md:w-[35%]"
+        name="editComment"
+      >
         <EditComment
           productId={productId}
           commentId={commentId}

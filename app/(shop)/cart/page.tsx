@@ -24,7 +24,7 @@ export default async function Page() {
         </div>
       </div>
 
-      <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 mt-6 w-[95%] ml-auto mr-11">
+      <div className="mt-6 flex w-[calc(100%-2rem)] items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 sm:w-[95%]">
         <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
           <PiWarningDiamond className="size-6 text-primary" />
         </div>
@@ -54,7 +54,7 @@ export default async function Page() {
         </div>
       </div>
 
-      <div className="flex gap-5 mt-3 w-full p-7 relative">
+      <div className="relative mt-3 flex w-full gap-5 p-4 sm:p-7">
         <Suspense
           fallback={
             <div className="w-full h-35 flex justify-center items-center">

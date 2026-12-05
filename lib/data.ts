@@ -505,13 +505,13 @@ export async function getOrdersStats() {
       .from("orders")
       .select("*", { count: "exact", head: true })
       .eq("user_id", user.id)
-      .in("status", ["processing", "shipped", "delivered"]),
+      .eq("status", "delivered"),
 
     supabase
       .from("orders")
       .select("*", { count: "exact", head: true })
       .eq("user_id", user.id)
-      .eq("status", "failed"),
+      .in("status", ["cancelled", "failed", "refunded"]),
 
     supabase
       .from("orders")
@@ -571,6 +571,7 @@ export async function getUserOrders() {
     refunded: [],
     delivered: [],
     cancelled: [],
+    failed: [],
   };
 
   if (authError || !user) {
@@ -619,6 +620,8 @@ export async function getUserOrders() {
     delivered: orders.filter((order) => order.status === "delivered"),
 
     cancelled: orders.filter((order) => order.status === "cancelled"),
+
+    failed: orders.filter((order) => order.status === "failed"),
   };
 }
 
@@ -665,4 +668,130 @@ export async function getUserOrder(
   }
 
   return data ?? [];
+}
+
+export async function getOrders() {
+  await connection();
+
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return [];
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("is_admin")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    console.error("Profile Error:", profileError.message);
+    return [];
+  }
+
+  if (!profile?.is_admin) {
+    return [];
+  }
+
+  const { data, error } = await supabase
+    .from("orders")
+    .select(
+      `
+      *,
+      order_items (
+        *,
+        products (
+          product_images (
+            storage_path,
+            alt_text,
+            is_primary
+          )
+        )
+      )
+    `,
+    )
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Error fetching orders:", error.message);
+    return [];
+  }
+
+  // صفر ردیف برای ادمین یعنی RLS سفارش‌های دیگران را فیلتر کرده است، نه اینکه سفارشی وجود ندارد.
+  if (!data || data.length === 0) {
+    console.warn(
+      "getOrders: admin sees 0 orders. Verify the admin SELECT policy on public.orders (and public.order_items).",
+    );
+  }
+
+  return data ?? [];
+}
+
+export async function getAdminOrder(orderId: string) {
+  await connection();
+
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return { user: null, isAdmin: false, order: null };
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("is_admin")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    console.error("Profile Error:", profileError.message);
+    return { user, isAdmin: false, order: null };
+  }
+
+  const isAdmin = profile?.is_admin === true;
+
+  if (!isAdmin) {
+    return { user, isAdmin, order: null };
+  }
+
+  const { data, error } = await supabase
+    .from("orders")
+    .select(
+      `
+        *,
+        order_items (
+          *,
+          products (
+            product_images (
+              storage_path,
+              alt_text,
+              is_primary
+            )
+          )
+        )
+      `,
+    )
+    .eq("id", orderId)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Error fetching order:", error.message);
+    return { user, isAdmin, order: null };
+  }
+
+  return {
+    user,
+    isAdmin,
+    order: (data ?? null) as OrderProps["order"] | null,
+  };
 }

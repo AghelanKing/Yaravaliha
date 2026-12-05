@@ -6,6 +6,7 @@ import {
   ReactElement,
   ReactNode,
   useContext,
+  useEffect,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
@@ -65,24 +66,38 @@ export function ModalOpen({ children, opens }: OpenProps) {
 export function ModalWindow({
   children,
   name,
-  width = "w-1/2",
-  height = "w-1/2",
+  width = "w-[92%] max-w-lg md:w-1/2",
+  height = "h-auto max-h-[85dvh]",
 }: WindowProps) {
   const { close, openName } = useModalContext();
 
   const ref = useOutSideClick(close);
 
-  if (openName !== name) return null;
+  const isOpen = openName === name;
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
 
   return createPortal(
     <div className="fixed inset-0 z-1000 h-full w-full bg-foreground/20 backdrop-blur-2xl">
       <div
         ref={ref}
-        className={`fixed left-1/2 top-[45%] ${width} ${height} -translate-1/2 bg-background p-6 rounded-xl modal-animation`}
+        className={`fixed left-1/2 top-[45%] ${width} ${height} -translate-1/2 overflow-y-auto overscroll-contain bg-background p-6 rounded-xl modal-animation max-sm:p-5`}
       >
         <Button
           variant="ghost"
-          className="absolute right-3 top-3"
+          className="absolute right-3 top-3 z-10"
           onClick={close}
         >
           <FaXmark />

@@ -8,21 +8,21 @@ import { useRouter } from "next/navigation";
 function Header() {
   const router = useRouter();
   return (
-    <div className="flex mb-8 items-center border-b border-border pb-4">
-      <div className="flex gap-x-4 items-center">
+    <div className="mb-8 flex items-center gap-3 border-b border-border pb-4">
+      <div className="flex min-w-0 items-center gap-x-4">
         <Button
-          className={"py-5!"}
+          className={"shrink-0 py-5!"}
           onClick={() => router.back()}
           variant={"outline"}
         >
           <FiArrowRight className="size-5" />
         </Button>
-        <h1 className="text-3xl font-bold text-accent-foreground">
+        <h1 className="truncate text-2xl font-bold text-accent-foreground sm:text-3xl">
           تکمیل سفارش
         </h1>
       </div>
 
-      <div className="mr-110">
+      <div className="ml-auto hidden shrink-0 sm:block">
         <Logo width={92} height={92} />
       </div>
     </div>

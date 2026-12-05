@@ -1,16 +1,18 @@
 import Image from "next/image";
 import { formatPersianDate, formatToman } from "@/lib/utils";
 import { getOrderItemViews } from "./order-images";
+import OrderActions from "./OrderActions";
 import { getOrderStatusGif, getOrderStatusMeta } from "./order-status";
 import type { OrderData } from "./order-status";
 
 type OrderDetailsProps = {
   order: OrderData;
+  isAdmin?: boolean;
 };
 
 const quantityFormatter = new Intl.NumberFormat("fa-IR");
 
-async function OrderDetails({ order }: OrderDetailsProps) {
+async function OrderDetails({ order, isAdmin = false }: OrderDetailsProps) {
   const status = getOrderStatusMeta(order.status);
   const items = await getOrderItemViews(order.order_items);
 
@@ -46,6 +48,12 @@ async function OrderDetails({ order }: OrderDetailsProps) {
           />
         </div>
       </header>
+
+      <OrderActions
+        orderId={order.id}
+        status={order.status}
+        isAdmin={isAdmin}
+      />
 
       <section className="space-y-3">
         <h3 className="text-sm font-bold">محصولات سفارش</h3>

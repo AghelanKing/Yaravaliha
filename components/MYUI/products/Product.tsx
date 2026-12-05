@@ -5,6 +5,7 @@ import { ProductContent } from "./ProductContent";
 import { ProductContentData } from "@/lib/difintions";
 import { PageProp } from "@/app/(shop)/products/[productId]/page";
 import PurchaseCard from "./PurchaseCard";
+import PurchaseBar from "./PurchaseBar";
 import ProductReviews from "./ProductReviews";
 import { connection } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -51,7 +52,7 @@ async function Product({ params, searchParams }: PageProp) {
     (item) => item.product?.id === productId,
   )?.quantity;
   return (
-    <section className="relative flex w-full flex-col items-center">
+    <section className="relative flex w-full flex-col items-center pb-24 xl:pb-0">
       <div className="grid w-[93%] grid-cols-1 items-start gap-10 xl:grid-cols-[minmax(0,1fr)_370px]">
         <div className="flex min-w-0 flex-col items-start gap-3 lg:flex-row lg:items-start lg:gap-10 xl:col-start-1 xl:row-start-1">
           <div className="flex w-full justify-center lg:w-[40%] lg:justify-start">
@@ -110,7 +111,7 @@ async function Product({ params, searchParams }: PageProp) {
           </div>
         </div>
 
-        <aside className="w-full max-w-92.5 self-start xl:col-start-2 xl:row-span-2 xl:sticky xl:top-24 xl:justify-self-end mt-20">
+        <aside className="mt-20 hidden w-full max-w-92.5 self-start xl:col-start-2 xl:row-span-2 xl:sticky xl:top-24 xl:block xl:justify-self-end">
           <PurchaseCard
             userId={user?.id}
             stock_quantity={stock_quantity}
@@ -127,6 +128,15 @@ async function Product({ params, searchParams }: PageProp) {
           <ProductReviews productId={id} productName={name} page={page} />
         </div>
       </div>
+
+      <PurchaseBar
+        userId={user?.id}
+        stock_quantity={stock_quantity}
+        price={price}
+        productId={id}
+        isAddToCart={isAddToCart}
+        defultQuantity={defultQuantity}
+      />
     </section>
   );
 }

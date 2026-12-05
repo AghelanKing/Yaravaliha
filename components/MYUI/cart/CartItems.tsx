@@ -41,7 +41,7 @@ async function CartItems() {
         title="سبد خریدت خالیه"
         message="هنوز محصولی به سبد خریدت اضافه نکردی."
         Icon={ShoppingBag}
-        className="border border-border w-1/2! mx-auto rounded-xl py-12"
+        className="mx-auto w-full max-w-md rounded-xl border border-border py-12"
       >
         <Link
           href="/products"
@@ -55,8 +55,8 @@ async function CartItems() {
   }
 
   return (
-    <div className="flex w-full items-start gap-5">
-      <section className="w-[70%]">
+    <div className="flex w-full flex-col gap-5 lg:flex-row lg:items-start">
+      <section className="w-full min-w-0 lg:w-[70%]">
         <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card px-4 sm:px-6">
           <div className="mb-4 flex items-center justify-between border-none my-4">
             <div>
@@ -86,7 +86,7 @@ async function CartItems() {
         </div>
       </section>
 
-      <div className="w-[30%] rounded-2xl border border-border bg-card p-5 lg:sticky lg:top-24">
+      <div className="w-full rounded-2xl border border-border bg-card p-5 lg:sticky lg:top-24 lg:w-[30%]">
         <h3 className="text-lg font-bold">خلاصه سفارش</h3>
 
         <div className="mt-5 flex items-center justify-between text-sm">
@@ -217,7 +217,7 @@ function CartItem({ item }: CartItemProps) {
         )}
       </div>
 
-      <div className="flex flex-row items-center justify-between gap-5 border-t border-border pt-5 sm:w-52 sm:shrink-0 sm:flex-col sm:items-end sm:justify-center sm:border-0 sm:pt-0">
+      <div className="flex flex-wrap flex-row items-center justify-between gap-5 border-t border-border pt-5 sm:w-52 sm:shrink-0 sm:flex-col sm:items-end sm:justify-center sm:border-0 sm:pt-0">
         <div className="text-left">
           <p className="text-sm text-muted-foreground">قیمت کل</p>
           <p className="mt-2 text-xl font-extrabold text-primary lg:text-2xl">

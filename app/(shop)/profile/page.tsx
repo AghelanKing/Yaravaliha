@@ -68,7 +68,9 @@ async function PageWithData() {
         <div className="rounded-2xl border border-border bg-card p-5">
           <div className="flex gap-x-2 items-center">
             <TbShoppingBagX className="size-12 p-2 rounded-full bg-red-200 text-red-600" />
-            <p className="text-sm text-muted-foreground">سفارش های لفو شده</p>
+            <p className="text-sm text-muted-foreground">
+              سفارش های لغو شده و ناموفق
+            </p>
           </div>
           <p className="mt-3 text-3xl font-bold text-red-800 mr-4">
             {stats.unsuccessful}

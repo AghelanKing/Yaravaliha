@@ -34,7 +34,7 @@ function ContactHero() {
 
         <TextAnimate
           as="p"
-          by="text"
+          by="word"
           animation="blurIn"
           delay={0.2}
           className="mx-auto mt-5 max-w-2xl text-sm leading-9 text-gray-600 sm:text-base"

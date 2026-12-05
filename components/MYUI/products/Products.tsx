@@ -55,7 +55,7 @@ async function Products({
   const totalPages = Math.ceil(productsCount / PRODUCTS_PER_PAGE);
 
   return (
-    <div className="flex w-[80%] flex-col gap-y-5">
+    <div className="flex w-full min-w-0 flex-col gap-y-5 lg:w-[80%]">
       {query && (
         <div className="rounded-xl border border-border bg-card px-5 py-4">
           <p className="text-sm text-muted-foreground">
@@ -71,7 +71,7 @@ async function Products({
 
       {products.length > 0 ? (
         <>
-          <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-3">
+          <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
