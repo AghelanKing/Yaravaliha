@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUp,
@@ -13,6 +12,7 @@ import {
   Truck,
 } from "lucide-react";
 import { SocialEitaColor, SocialEitaMono } from "@persianlabs/icons/react";
+import Logo from "./Logo";
 
 const quickLinks = [
   { href: "/", label: "صفحه اصلی" },
@@ -112,13 +112,7 @@ export default function Footer() {
         <div className="md:col-span-4">
           <div className="flex items-center gap-3">
             <div className="rounded-2xl bg-white p-2 shadow-soft">
-              <Image
-                src="/logo.png"
-                alt="لوگوی یاراولی‌ها"
-                width={64}
-                height={44}
-                priority
-              />
+              <Logo width={64} height={44} />
             </div>
             <div>
               <p className="text-xl font-extrabold">یاراولی‌ها</p>
